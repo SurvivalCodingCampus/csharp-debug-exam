@@ -3,6 +3,7 @@ namespace CSharpDebugExam;
 public class YukymController
 {
     // DateTime.Parse(_userData.value!.selectDate)
+    // "yyyy-mm-dd" 에서 "mm" 은 년-월-일 이 아닌 년-분-일 을 받아오기에 "mm" 을 "MM"으로 수정함.
     public string NowDate = DateTime.Now.ToString("yyyy-MM-dd");
 
     public string NowTime = null!;
@@ -17,6 +18,7 @@ public class YukymController
             NowTime = timeDataOne[0].Ty1;
 
             string month = NowDate.Substring(5, 2);
+            // 기존 if-else 문을 Switch 문으로 수정하여 줄 길이를 압축함.
             switch (month)
             {
                 case "01":
@@ -45,22 +47,25 @@ public class YukymController
     public string GetTyB()
     {
         List<YukymTimeModel> timeDataOne = GetTimeDataOne(NowDate);
-        string result = timeDataOne[0].Ty12;
 
         DateTime nowTime = DateTime.Now;
+        
+        // 기존 if-else에서의 조건이 || 로 되어있던 점을 && 로 변경함
+        // 변경 후 C# 8.0 이후로 추가되었다는 Switch 함수식을 통해 길이 압축을 시도
         return nowTime.Hour switch
         {
             >= 0 and < 2 => timeDataOne[0].Ty1,
-            >= 4 and < 6 => timeDataOne[0].Ty2,
-            >= 6 and < 8 => timeDataOne[0].Ty3,
-            >= 8 and < 10 => timeDataOne[0].Ty4,
-            >= 10 and < 12 => timeDataOne[0].Ty5,
-            >= 12 and < 14 => timeDataOne[0].Ty6,
-            >= 16 and < 18 => timeDataOne[0].Ty7,
-            >= 18 and < 20 => timeDataOne[0].Ty8,
-            >= 20 and < 22 => timeDataOne[0].Ty9,
-            >= 22 and < 24 => timeDataOne[0].Ty10,
-            _ => result
+            >= 2 and < 4 => timeDataOne[0].Ty2,
+            >= 4 and < 6 => timeDataOne[0].Ty3,
+            >= 6 and < 8 => timeDataOne[0].Ty4,
+            >= 8 and < 10 => timeDataOne[0].Ty5,
+            >= 10 and < 12 => timeDataOne[0].Ty6,
+            >= 12 and < 14 => timeDataOne[0].Ty7,
+            >= 16 and < 18 => timeDataOne[0].Ty8,
+            >= 18 and < 20 => timeDataOne[0].Ty9,
+            >= 20 and < 22 => timeDataOne[0].Ty10,
+            >= 22 and < 24 => timeDataOne[0].Ty11,
+            _ => timeDataOne[0].Ty12
         };
     }
 
