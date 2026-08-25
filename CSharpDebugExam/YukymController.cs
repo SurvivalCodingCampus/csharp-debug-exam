@@ -3,15 +3,21 @@ namespace CSharpDebugExam;
 public class YukymController
 {
     // DateTime.Parse(_userData.value!.selectDate)
-    public string NowDate = DateTime.Now.ToString("yyyy-mm-dd");
+    
+    // mm 은 분 이고, MM 이 월이다
+    // yyyy-MM-dd 로 수정해야 함
+    public string NowDate = DateTime.Now.ToString("yyyy-MM-dd");
 
     public string NowTime = null!;
 
     // 1. 자시의 국 : 갑자1국 = GetTyOne()의 값
     public string GetTyA()
     {
+        // 현재 날짜 시간 확인
+        Console.WriteLine(NowDate); 
+        
         List<YukymTimeModel> timeDataOne = GetTimeDataOne(NowDate);
-
+        
         if (timeDataOne.Count > 0)
         {
             NowTime = timeDataOne[0].Ty1;
@@ -57,47 +63,66 @@ public class YukymController
         string result = timeDataOne[0].Ty12;
 
         DateTime nowTime = DateTime.Now;
-        if (nowTime.Hour >= 0 || nowTime.Hour < 2)
+        
+        // 시간도 확인
+        Console.WriteLine(nowTime);
+        
+        // 첫번째 조건에 무조건 걸린 걸 확인
+        // ||를 사용하면 둘 중 하나만 True여도 True 가 됨
+        // 시간 범위를 확인하려면 두 조건이 모두 True 여야 하므로 && 를 사용해야 함
+        
+        if (nowTime.Hour >= 0 && nowTime.Hour < 2)
         {
             return timeDataOne[0].Ty1;
         }
-        else if (nowTime.Hour >= 4 || nowTime.Hour < 6)
+        else if (nowTime.Hour >= 2 && nowTime.Hour < 4)
         {
             return timeDataOne[0].Ty2;
         }
-        else if (nowTime.Hour >= 6 || nowTime.Hour < 8)
+        else if (nowTime.Hour >= 4 && nowTime.Hour < 6)
         {
             return timeDataOne[0].Ty3;
         }
-        else if (nowTime.Hour >= 8 || nowTime.Hour < 10)
+        else if (nowTime.Hour >= 6 && nowTime.Hour < 8)
         {
             return timeDataOne[0].Ty4;
         }
-        else if (nowTime.Hour >= 10 || nowTime.Hour < 12)
+        else if (nowTime.Hour >= 8 && nowTime.Hour < 10)
         {
             return timeDataOne[0].Ty5;
         }
-        else if (nowTime.Hour >= 12 || nowTime.Hour < 14)
+        else if (nowTime.Hour >= 10 && nowTime.Hour < 12)
         {
             return timeDataOne[0].Ty6;
         }
-        else if (nowTime.Hour >= 16 || nowTime.Hour < 18)
+        else if (nowTime.Hour >= 12 && nowTime.Hour < 14)
         {
             return timeDataOne[0].Ty7;
         }
-        else if (nowTime.Hour >= 18 || nowTime.Hour < 20)
+        else if (nowTime.Hour >= 14 && nowTime.Hour < 16)
         {
             return timeDataOne[0].Ty8;
         }
-        else if (nowTime.Hour >= 20 || nowTime.Hour < 22)
+        else if (nowTime.Hour >= 16 && nowTime.Hour < 18)
         {
             return timeDataOne[0].Ty9;
         }
-        else if (nowTime.Hour >= 22 || nowTime.Hour < 24)
+        else if (nowTime.Hour >= 18 && nowTime.Hour < 20)
         {
             return timeDataOne[0].Ty10;
         }
+        else if (nowTime.Hour >= 20 && nowTime.Hour < 22)
+        {
+            return timeDataOne[0].Ty11;
+        }
+        else if (nowTime.Hour >= 22 && nowTime.Hour < 24)
+        {
+            return timeDataOne[0].Ty12;
+        }
 
+        // 디버깅시간 오후 14시 01분에 확인
+        // 2~4시, 14~16시 조건 누락
+        
         return result;
     }
 
