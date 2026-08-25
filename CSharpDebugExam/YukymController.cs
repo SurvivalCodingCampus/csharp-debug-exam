@@ -3,7 +3,7 @@ namespace CSharpDebugExam;
 public class YukymController
 {
     // DateTime.Parse(_userData.value!.selectDate)
-    public string NowDate = DateTime.Now.ToString("yyyy-mm-dd");
+    public string NowDate = DateTime.Now.ToString("yyyy-MM-dd");
 
     public string NowTime = null!;
 
