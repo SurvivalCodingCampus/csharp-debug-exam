@@ -61,11 +61,12 @@ public class YukymController
             >= 8 and < 10 => timeDataOne[0].Ty5,
             >= 10 and < 12 => timeDataOne[0].Ty6,
             >= 12 and < 14 => timeDataOne[0].Ty7,
-            >= 16 and < 18 => timeDataOne[0].Ty8,
-            >= 18 and < 20 => timeDataOne[0].Ty9,
-            >= 20 and < 22 => timeDataOne[0].Ty10,
-            >= 22 and < 24 => timeDataOne[0].Ty11,
-            _ => timeDataOne[0].Ty12
+            >= 14 and < 16 => timeDataOne[0].Ty8,
+            >= 16 and < 18 => timeDataOne[0].Ty9,
+            >= 18 and < 20 => timeDataOne[0].Ty10,
+            >= 20 and < 22 => timeDataOne[0].Ty11,
+            >= 22 and < 24 => timeDataOne[0].Ty12,
+            _ => throw new ArgumentException("Time Exception")
         };
     }
 
