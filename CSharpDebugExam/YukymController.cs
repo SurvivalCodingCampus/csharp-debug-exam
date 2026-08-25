@@ -3,7 +3,7 @@ namespace CSharpDebugExam;
 public class YukymController
 {
     // DateTime.Parse(_userData.value!.selectDate)
-    public string NowDate = DateTime.Now.ToString("yyyy-mm-dd");
+    public string NowDate = DateTime.Now.ToString("yyyy-MM-dd");
 
     public string NowTime = null!;
 
@@ -17,32 +17,23 @@ public class YukymController
             NowTime = timeDataOne[0].Ty1;
 
             string month = NowDate.Substring(5, 2);
-            if (month == "01" || month == "02")
+            switch (month)
             {
-                return "경오1국";
+                case "01":
+                case "02": return "경오1국";
+                case "03":
+                case "04": return "경오2국";
+                case "05":
+                case "06": return "경오3국";
+                case "07":
+                case "08": return "경오4국";
+                case "09":
+                case "10": return "경오5국";
+                case "11":
+                case "12": return "경오6국";
+                default: return NowTime;
+                    
             }
-            else if (month == "03" || month == "04")
-            {
-                return "경오2국";
-            }
-            else if (month == "05" || month == "06")
-            {
-                return "경오3국";
-            }
-            else if (month == "07" || month == "08")
-            {
-                return "경오4국";
-            }
-            else if (month == "09" || month == "10")
-            {
-                return "경오5국";
-            }
-            else if (month == "11" || month == "12")
-            {
-                return "경오6국";
-            }
-
-            return NowTime;
         }
         else
         {
@@ -57,48 +48,20 @@ public class YukymController
         string result = timeDataOne[0].Ty12;
 
         DateTime nowTime = DateTime.Now;
-        if (nowTime.Hour >= 0 || nowTime.Hour < 2)
+        return nowTime.Hour switch
         {
-            return timeDataOne[0].Ty1;
-        }
-        else if (nowTime.Hour >= 4 || nowTime.Hour < 6)
-        {
-            return timeDataOne[0].Ty2;
-        }
-        else if (nowTime.Hour >= 6 || nowTime.Hour < 8)
-        {
-            return timeDataOne[0].Ty3;
-        }
-        else if (nowTime.Hour >= 8 || nowTime.Hour < 10)
-        {
-            return timeDataOne[0].Ty4;
-        }
-        else if (nowTime.Hour >= 10 || nowTime.Hour < 12)
-        {
-            return timeDataOne[0].Ty5;
-        }
-        else if (nowTime.Hour >= 12 || nowTime.Hour < 14)
-        {
-            return timeDataOne[0].Ty6;
-        }
-        else if (nowTime.Hour >= 16 || nowTime.Hour < 18)
-        {
-            return timeDataOne[0].Ty7;
-        }
-        else if (nowTime.Hour >= 18 || nowTime.Hour < 20)
-        {
-            return timeDataOne[0].Ty8;
-        }
-        else if (nowTime.Hour >= 20 || nowTime.Hour < 22)
-        {
-            return timeDataOne[0].Ty9;
-        }
-        else if (nowTime.Hour >= 22 || nowTime.Hour < 24)
-        {
-            return timeDataOne[0].Ty10;
-        }
-
-        return result;
+            >= 0 and < 2 => timeDataOne[0].Ty1,
+            >= 4 and < 6 => timeDataOne[0].Ty2,
+            >= 6 and < 8 => timeDataOne[0].Ty3,
+            >= 8 and < 10 => timeDataOne[0].Ty4,
+            >= 10 and < 12 => timeDataOne[0].Ty5,
+            >= 12 and < 14 => timeDataOne[0].Ty6,
+            >= 16 and < 18 => timeDataOne[0].Ty7,
+            >= 18 and < 20 => timeDataOne[0].Ty8,
+            >= 20 and < 22 => timeDataOne[0].Ty9,
+            >= 22 and < 24 => timeDataOne[0].Ty10,
+            _ => result
+        };
     }
 
     private List<YukymTimeModel> GetTimeDataOne(string nowDate)
