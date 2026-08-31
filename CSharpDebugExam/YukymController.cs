@@ -51,7 +51,7 @@ public class YukymController
             return "경오7국"; // Or any other appropriate action
         }
     }
-
+//
     public string GetTyB()
     {
         List<YukymTimeModel> timeDataOne = GetTimeDataOne(NowDate);
